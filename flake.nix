@@ -36,6 +36,7 @@
               cargo
               dotnetCorePackages.sdk_10_0
               dune_3
+							fantomas
               ghc
               ghcid
               git

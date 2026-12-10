@@ -15,6 +15,11 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mangonix = {
+      url = "github:UnstoppableMango/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -23,6 +28,7 @@
       systems = import inputs.systems;
 
       imports = with inputs; [
+        mangonix.flakeModules.ci
         systems.flakeModule
         treefmt-nix.flakeModule
       ];
@@ -36,7 +42,7 @@
               cargo
               dotnetCorePackages.sdk_10_0
               dune_3
-							fantomas
+              fantomas
               ghc
               ghcid
               git

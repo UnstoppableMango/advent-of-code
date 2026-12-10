@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "github>UnstoppableMango/renovate-config",
+    "github>UnstoppableMango/renovate-config:nix"
   ],
 	"ignoreDeps": [
 		"net.unmango:aoc-2022",

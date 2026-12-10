@@ -52,9 +52,6 @@ check_bash() {
 	has '(^|[[:space:]/<'"'"'"])(input([.0-9_-][^[:space:]/'"'"'";|&)]*)?|test\.[[:alnum:]]+)([[:space:]'"'"'";|&)]|$)' "$cmd" &&
 		block "never open puzzle inputs or run solutions against them."
 
-	has '(^|[[:space:];&|])dotnet[[:space:]]+format([[:space:]]|$)' "$cmd" &&
-		block "never run \`dotnet format\`, its analyzer fixes rewrite problem code."
-
 	# Shell writes into problem code. `git mv` is allowed.
 	local stripped="${cmd//git mv/git_mv}"
 	if has '(^|[[:space:]'"'"'"=])(\./)?(src|shared)/' "$stripped"; then

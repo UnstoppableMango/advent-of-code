@@ -21,8 +21,9 @@ These include `*.sln`, `*.fsproj`, `*.csproj`, `dune`, `dune-project`, `*.opam`,
 
 ## Rules
 
-1. AI MUST NOT create, edit, format or delete problem code.
-   That includes running formatters (`nix fmt`, `treefmt`, `dune fmt`, `dotnet format`, ...) over it.
+1. AI MUST NOT create, edit or delete problem code.
+   AI MAY run deterministic formatters (`nix fmt`, `treefmt`, `dune fmt`, ...) over it, since they take no part in solving.
+   `dotnet format` stays off limits, because its analyzer fixes rewrite code.
 2. AI MAY move or rename problem code with `git mv`, as long as file contents stay byte-identical.
    AI MAY update build manifests and paths to match a move.
    If a source file needs a change to build after a move, AI MUST stop and tell the human what to change.
@@ -58,7 +59,7 @@ A tool joins this list only through a human-authored change.
 ## Enforcement
 
 Claude Code loads guardrails from `.claude/settings.json`.
-`.claude/hooks/guard.sh` blocks file edits to problem code, reads of puzzle inputs, shell commands that write into `src/` or `shared/`, formatters, direct requests to `adventofcode.com`, and unapproved `aoc` usage.
+`.claude/hooks/guard.sh` blocks file edits to problem code, reads of puzzle inputs, shell commands that write into `src/` or `shared/`, `dotnet format`, direct requests to `adventofcode.com`, and unapproved `aoc` usage.
 The hook is best effort.
 Where it cannot catch something, these written rules still apply.
 

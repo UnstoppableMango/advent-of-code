@@ -52,8 +52,8 @@ check_bash() {
 	has '(^|[[:space:]/<'"'"'"])(input([.0-9_-][^[:space:]/'"'"'";|&)]*)?|test\.[[:alnum:]]+)([[:space:]'"'"'";|&)]|$)' "$cmd" &&
 		block "never open puzzle inputs or run solutions against them."
 
-	has '(^|[[:space:];&|])(nix[[:space:]]+fmt|treefmt|dune[[:space:]]+(fmt|build[[:space:]]+@fmt)|dotnet[[:space:]]+format|ocamlformat|fantomas|gofmt|go[[:space:]]+fmt|cargo[[:space:]]+fmt|rustfmt|ormolu|fourmolu|prettier)([[:space:]]|$)' "$cmd" &&
-		block "never run formatters, they rewrite problem code."
+	has '(^|[[:space:];&|])dotnet[[:space:]]+format([[:space:]]|$)' "$cmd" &&
+		block "never run \`dotnet format\`, its analyzer fixes rewrite problem code."
 
 	# Shell writes into problem code. `git mv` is allowed.
 	local stripped="${cmd//git mv/git_mv}"

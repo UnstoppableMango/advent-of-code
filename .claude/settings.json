@@ -8,9 +8,7 @@
 			"Read(./src/**/input*)",
 			"Read(./src/**/test.*)",
 			"Bash(aoc submit:*)",
-			"Bash(aoc read:*)",
-			"Bash(nix fmt:*)",
-			"Bash(treefmt:*)"
+			"Bash(aoc read:*)"
 		]
 	},
 	"hooks": {
